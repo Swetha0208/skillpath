@@ -1,0 +1,109 @@
+
+{% extends "base.html" %}
+
+{% block title %}Career Results | SkillPath{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <div class="section-heading">
+        <span class="tag">YOUR ANALYSIS REPORT</span>
+        <h2>Your Career Analysis</h2>
+        <p>Welcome, {{ name }}! Here is your personalized skill analysis.</p>
+    </div>
+
+    <div class="result-card">
+        <h3>Recommended Career</h3>
+        <h2>{{ result.career }}</h2>
+        <p>{{ result.job_description }}</p>
+        <p>Students in this career group: {{ result.total_students }}</p>
+    </div>
+
+    <div class="result-card">
+        <h3>Your Skill Match</h3>
+        <div class="match-number">{{ result.match_percentage }}%</div>
+        <div class="progress-bar">
+            <div class="progress-fill"
+                 style="width: {{ result.match_percentage }}%">
+            </div>
+        </div>
+    </div>
+
+    <div class="result-grid">
+
+        <div class="result-card">
+            <h3>Skills You Already Have</h3>
+            {% for skill in result.matched_skills %}
+                <p>✓ {{ skill.replace('_', ' ') | title }}</p>
+            {% else %}
+                <p>No matching skills yet.</p>
+            {% endfor %}
+        </div>
+
+        <div class="result-card">
+            <h3>Skills to Improve</h3>
+            {% for skill in result.missing_skills %}
+                <p>• {{ skill.replace('_', ' ') | title }}</p>
+            {% else %}
+                <p>You have all the required skills!</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <div class="result-card">
+        <h3>Your Learning Roadmap</h3>
+        {% for item in result.learning_roadmap %}
+            <p>→ {{ item }}</p>
+        {% else %}
+            <p>No additional learning steps required.</p>
+        {% endfor %}
+    </div>
+
+    <div class="result-card">
+        <h3>Recommended Courses</h3>
+        {% for course in result.recommended_courses %}
+            <p>📚 {{ course }}</p>
+        {% else %}
+            <p>No additional courses recommended.</p>
+        {% endfor %}
+    </div>
+
+    <div class="result-card">
+        <h3>Recommended Projects</h3>
+        {% for project in result.recommended_projects %}
+            <p>💻 {{ project }}</p>
+        {% else %}
+            <p>No additional projects recommended.</p>
+        {% endfor %}
+    </div>
+
+    <div class="result-card">
+        <h3>Your Academic Information</h3>
+        <p>Academic Year: {{ year }}</p>
+        <p>Your CGPA: {{ result.student_cgpa }}</p>
+    </div>
+
+    <div class="result-card">
+        <h3>Your Project Experience</h3>
+        <p>Completed Projects: {{ result.project_experience }}</p>
+        <p>Project Name: {{ result.project_name or 'Not provided' }}</p>
+        <p>Project Description: {{ result.project_description or 'Not provided' }}</p>
+    </div>
+
+    <div class="result-card">
+        <h3>Student Dataset Insights</h3>
+        <p>Average CGPA: {{ result.average_cgpa }}</p>
+        <p>Average Skill Gap: {{ result.average_skill_gap }}</p>
+    </div>
+
+    <div class="bottom-cta">
+        <h2>Keep Building Your Skills!</h2>
+        <p>Every new skill takes you one step closer to your career goal.</p>
+        <a href="/assessment" class="primary-btn">Take Another Assessment</a>
+    </div>
+
+</section>
+
+{% endblock %}

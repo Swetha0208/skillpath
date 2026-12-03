@@ -1,0 +1,199 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Assessment | SkillPath{% endblock %}
+
+{% block content %}
+
+<section class="assessment-page">
+
+    <div class="assessment-banner">
+        <div>
+            <span class="assessment-badge">✦ PERSONALIZED CAREER ANALYSIS</span>
+            <h1>Let's Discover Your <span>Potential.</span></h1>
+            <p>Tell us about your skills and interests. We'll help you discover your next career step.</p>
+        </div>
+        <div class="assessment-banner-icon">🎓</div>
+    </div>
+
+    <form action="/predict" method="POST" class="modern-assessment-form">
+
+        <div class="assessment-layout">
+
+            <div class="assessment-main">
+
+                <!-- PERSONAL DETAILS -->
+                <div class="assessment-panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon purple-panel">👤</div>
+                        <div>
+                            <h2>About You</h2>
+                            <p>Let's start with your academic details.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+                            <label>Student Name</label>
+                            <input type="text" name="name"
+                                   placeholder="Your full name" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label>Academic Year</label>
+                            <select name="year" required>
+                                <option value="">Choose year</option>
+                                <option>1st Year</option>
+                                <option>2nd Year</option>
+                                <option>3rd Year</option>
+                                <option>4th Year</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label>Current CGPA</label>
+                            <input type="number" name="cgpa"
+                                   min="0" max="10" step="0.01"
+                                   placeholder="e.g. 8.25" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label>Career Interest</label>
+                            <select name="career" required>
+                                <option value="">Choose career</option>
+                                <option>Data Scientist</option>
+                                <option>Data Analyst</option>
+                                <option>Python Developer</option>
+                                <option>Java Developer</option>
+                                <option>Web Developer</option>
+                                <option>ML Engineer</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SKILLS -->
+                <div class="assessment-panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon blue-panel">⚡</div>
+                        <div>
+                            <h2>Your Technical Skills</h2>
+                            <p>Select all the skills you currently know.</p>
+                        </div>
+                    </div>
+
+                    {% set skill_options = [
+                        ('python', 'Python', '🐍'),
+                        ('java', 'Java', '☕'),
+                        ('sql', 'SQL', '🗄️'),
+                        ('machine_learning', 'Machine Learning', '🤖'),
+                        ('statistics', 'Statistics', '📊'),
+                        ('problem_solving', 'Problem Solving', '🧩'),
+                        ('communication', 'Communication', '💬'),
+                        ('excel', 'Excel', '📗'),
+                        ('html', 'HTML', '🌐'),
+                        ('css', 'CSS', '🎨'),
+                        ('javascript', 'JavaScript', '⚡')
+                    ] %}
+
+                    <div class="modern-skill-grid">
+                        {% for value, label, emoji in skill_options %}
+                        <label class="modern-skill">
+                            <input type="checkbox" name="skills" value="{{ value }}">
+                            <span class="skill-tile">
+                                <span class="skill-emoji">{{ emoji }}</span>
+                                <span>{{ label }}</span>
+                                <span class="skill-check">✓</span>
+                            </span>
+                        </label>
+                        {% endfor %}
+                    </div>
+
+                    <p class="skill-hint">💡 Choose multiple skills. You can select as many as you know.</p>
+                </div>
+
+                <!-- PROJECT EXPERIENCE -->
+                <div class="assessment-panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon pink-panel">💻</div>
+                        <div>
+                            <h2>Project Experience</h2>
+                            <p>Show us what you have built or practised.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label>Have you completed any projects?</label>
+                        <select name="project_experience" required>
+                            <option value="">Choose an option</option>
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label>Project Name</label>
+                        <input type="text" name="project_name"
+                               placeholder="e.g. Student Performance Analysis">
+                    </div>
+
+                    <div class="form-field">
+                        <label>Project Description</label>
+                        <textarea name="project_description" rows="4"
+                                  placeholder="Briefly describe your project, tools and technologies used..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="assessment-submit">
+                    ✨ Analyze My Skills & Discover My Career →
+                </button>
+
+            </div>
+
+            <!-- SIDE PANEL -->
+            <aside class="assessment-sidebar">
+
+                <div class="side-info-card">
+                    <div class="side-illustration">🚀</div>
+                    <h3>Your Career Journey Starts Here</h3>
+                    <p>Get insights into your skills and discover ways to improve your career readiness.</p>
+
+                    <div class="journey-mini-step">
+                        <span>01</span>
+                        <div>
+                            <strong>Skill Assessment</strong>
+                            <small>Understand your strengths</small>
+                        </div>
+                    </div>
+
+                    <div class="journey-mini-step">
+                        <span>02</span>
+                        <div>
+                            <strong>Career Matching</strong>
+                            <small>Explore suitable roles</small>
+                        </div>
+                    </div>
+
+                    <div class="journey-mini-step">
+                        <span>03</span>
+                        <div>
+                            <strong>Learning Roadmap</strong>
+                            <small>Find your next steps</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="side-tip-card">
+                    <span>💡 QUICK TIP</span>
+                    <p>Be honest about your current skills. This helps generate more meaningful recommendations.</p>
+                </div>
+
+            </aside>
+
+        </div>
+    </form>
+</section>
+
+{% endblock %}

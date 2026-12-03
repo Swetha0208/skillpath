@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+
+{% block title %}Job Description Analyzer | SkillPath{% endblock %}
+
+{% block content %}
+<section class="page-section">
+
+    <div class="section-heading">
+        <span class="tag">AI CAREER ANALYSIS</span>
+        <h2>Job Description Analyzer</h2>
+        <p>Compare your current skills with the requirements of your dream job.</p>
+    </div>
+
+    <div class="assessment-card job-analyzer-card">
+
+        <form action="/analyze-job" method="POST">
+
+            <label for="student_name">Student Name</label>
+            <input type="text" id="student_name"
+                   name="student_name"
+                   placeholder="Enter your name" required>
+
+            <label for="student_skills">Your Current Skills</label>
+            <textarea id="student_skills"
+                      name="student_skills"
+                      rows="4"
+                      placeholder="Example: Python, SQL, HTML, CSS"
+                      required></textarea>
+
+            <label for="job_description">Paste Job Description</label>
+            <textarea id="job_description"
+                      name="job_description"
+                      rows="9"
+                      placeholder="Paste the complete job description here..."
+                      required></textarea>
+
+            <button type="submit" class="primary-btn">
+                Analyze Skill Gap →
+            </button>
+
+        </form>
+
+    </div>
+</section>
+{% endblock %}

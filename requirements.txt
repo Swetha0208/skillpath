@@ -1,1 +1,4 @@
-
+flask
+python
+scikit-learn
+gunicorn

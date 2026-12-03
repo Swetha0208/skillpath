@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SkillPath | Career Intelligence{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<header class="premium-header">
+    <nav class="premium-navbar">
+
+        <a href="/" class="premium-logo">
+            <span class="logo-symbol">✦</span>
+            <span>Skill<span class="logo-highlight">Path</span></span>
+        </a>
+
+        <div class="premium-nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/assessment">Analyze Skills</a>
+            <a href="/careers">Career Paths</a>
+            <a href="/resources">Learning Resources</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+
+        <a href="/assessment" class="nav-cta">Get Started <span>→</span></a>
+
+    </nav>
+</header>
+
+<main class="page-content">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div>
+            <h2>✦ SkillPath</h2>
+            <p>Discover your skills. Build your future.</p>
+        </div>
+
+        <div class="footer-info">
+            <p>Skill Gap & Career Path Recommendation System</p>
+            <p>Empowering students with smarter career decisions.</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 SkillPath. All rights reserved.
+    </div>
+</footer>
+
+</body>
+</html>

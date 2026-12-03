@@ -1,0 +1,277 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analytics Dashboard | SkillPath{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page">
+
+    <div class="dashboard-heading">
+        <div>
+            <span class="tag">DATA INSIGHTS</span>
+            <h1>Analytics Dashboard</h1>
+            <p>Explore student skills, career interests and machine learning insights.</p>
+        </div>
+        <a href="/assessment" class="primary-btn">New Assessment +</a>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">👨‍🎓</div>
+            <p>Total Student Records</p>
+            <h2>{{ total_students }}</h2>
+            <span>Dataset Overview</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">💼</div>
+            <p>Career Paths</p>
+            <h2>{{ career_counts|length }}</h2>
+            <span>Career Categories</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🤖</div>
+            <p>Student Clusters</p>
+            <h2>{{ cluster_data|length }}</h2>
+            <span>K-Means Analysis</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <p>Analytics Model</p>
+            <h2>K-Means</h2>
+            <span>Machine Learning</span>
+        </div>
+
+    </div>
+
+    <!-- CAREER CHARTS -->
+    <div class="dashboard-section-title">
+        <h2>Career Analytics</h2>
+        <p>Understand student career preferences and academic performance.</p>
+    </div>
+
+    <div class="chart-grid">
+
+        <div class="dashboard-card">
+            <h3>Career-wise Student Distribution</h3>
+            <p>Number of students interested in each career.</p>
+            <div class="chart-container">
+                <canvas id="careerChart"></canvas>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Average CGPA by Career</h3>
+            <p>Compare academic performance across career interests.</p>
+            <div class="chart-container">
+                <canvas id="cgpaChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CLUSTER ANALYSIS -->
+    <div class="dashboard-section-title">
+        <h2>Machine Learning Analysis</h2>
+        <p>Student groups identified using the K-Means clustering algorithm.</p>
+    </div>
+
+    <div class="dashboard-card cluster-card">
+        <h3>Student Distribution Across Clusters</h3>
+        <p>Number of students belonging to each cluster.</p>
+        <div class="chart-container cluster-chart-container">
+            <canvas id="clusterChart"></canvas>
+        </div>
+    </div>
+
+    <!-- CLUSTER TABLE -->
+    <div class="dashboard-card table-card">
+        <h3>Cluster Performance Summary</h3>
+        <p>Comparison of student academic performance and skill gaps.</p>
+
+        <div class="table-wrapper">
+            <table class="analytics-table">
+                <thead>
+                    <tr>
+                        <th>Cluster</th>
+                        <th>Students</th>
+                        <th>Average CGPA</th>
+                        <th>Average Skill Gap</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for cluster in cluster_data %}
+                    <tr>
+                        <td>
+                            <span class="cluster-label">
+                                Cluster {{ cluster.cluster }}
+                            </span>
+                        </td>
+                        <td>{{ cluster.total_students }}</td>
+                        <td>{{ cluster.average_cgpa }}</td>
+                        <td>{{ cluster.average_skill_gap }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="dashboard-note">
+        <strong>About this analysis</strong>
+        <p>
+            The dashboard uses a student dataset and K-Means clustering
+            to group students based on academic performance and skill gaps.
+            These insights can help understand student learning needs
+            and career preparation patterns.
+        </p>
+    </div>
+
+</section>
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    // DATA FROM FLASK BACKEND
+
+    const careerLabels = {{ career_counts.keys() | list | tojson }};
+    const careerValues = {{ career_counts.values() | list | tojson }};
+
+    const cgpaLabels = {{ average_cgpa.keys() | list | tojson }};
+    const cgpaValues = {{ average_cgpa.values() | list | tojson }};
+
+    const clusterLabels = [
+        {% for cluster in cluster_data %}
+            "Cluster {{ cluster.cluster }}",
+        {% endfor %}
+    ];
+
+    const clusterStudents = [
+        {% for cluster in cluster_data %}
+            {{ cluster.total_students }},
+        {% endfor %}
+    ];
+
+
+    // CAREER DISTRIBUTION CHART
+
+    new Chart(document.getElementById("careerChart"), {
+        type: "bar",
+
+        data: {
+            labels: careerLabels,
+            datasets: [{
+                label: "Number of Students",
+                data: careerValues,
+                backgroundColor: [
+                    "#6254d9",
+                    "#8b7cf6",
+                    "#06b6d4",
+                    "#10b981",
+                    "#f59e0b",
+                    "#ec4899"
+                ],
+                borderRadius: 8,
+                borderSkipped: false
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+
+    // AVERAGE CGPA CHART
+
+    new Chart(document.getElementById("cgpaChart"), {
+        type: "doughnut",
+
+        data: {
+            labels: cgpaLabels,
+            datasets: [{
+                label: "Average CGPA",
+                data: cgpaValues,
+                backgroundColor: [
+                    "#6254d9",
+                    "#06b6d4",
+                    "#10b981",
+                    "#f59e0b",
+                    "#ec4899",
+                    "#8b7cf6"
+                ],
+                borderWidth: 2,
+                borderColor: "#ffffff"
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+    });
+
+
+    // K-MEANS CLUSTER CHART
+
+    new Chart(document.getElementById("clusterChart"), {
+        type: "bar",
+
+        data: {
+            labels: clusterLabels,
+            datasets: [{
+                label: "Number of Students",
+                data: clusterStudents,
+                backgroundColor: [
+                    "#6254d9",
+                    "#06b6d4",
+                    "#10b981"
+                ],
+                borderRadius: 10,
+                borderSkipped: false
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+</script>
+
+{% endblock %}
